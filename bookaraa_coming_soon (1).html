@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookaraa — Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111;
+    --scarlet: #C8102E;
+    --saffron: #E8A020;
+    --cream: #FFF4E0;
+    --cream-dark: #F5E6C8;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+
+  .top-strip {
+    width: 100%; height: 5px;
+    background: var(--scarlet);
+    position: relative; flex-shrink: 0;
+  }
+  .top-strip::after {
+    content: ''; position: absolute;
+    top: 0; right: 0; width: 30%; height: 100%;
+    background: var(--saffron);
+  }
+
+  .page {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 5px);
+  }
+
+  .left {
+    background: var(--ink);
+    padding: 4rem 3.5rem;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+
+  .spines-bg {
+    position: absolute; bottom: 0; right: 0;
+    display: flex; align-items: flex-end;
+    gap: 6px; padding: 0 2rem 0 0; opacity: 0.08;
+  }
+  .spine { width: 18px; border-radius: 3px 3px 0 0; }
+
+  .logo-wrap { position: relative; z-index: 2; }
+  .logo-icon {
+    display: flex; align-items: flex-end;
+    gap: 5px; margin-bottom: 1.5rem;
+  }
+  .spine-sm { width: 10px; border-radius: 2px 2px 0 0; display: inline-block; }
+
+  .wordmark {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 900; letter-spacing: -2px;
+    line-height: 1; color: var(--white);
+  }
+  .wordmark .k { color: var(--scarlet); }
+  .wordmark .a1 { color: var(--saffron); }
+  .wordmark .a2 { color: var(--scarlet); }
+
+  .tagline {
+    font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-top: 10px; font-weight: 300;
+  }
+
+  .left-bottom { position: relative; z-index: 2; }
+  .coming-badge {
+    display: inline-block; background: var(--scarlet);
+    color: var(--white); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 2px; margin-bottom: 1.5rem;
+  }
+  .left-desc {
+    font-size: 13px; color: rgba(255,255,255,0.45);
+    line-height: 1.7; max-width: 280px; font-weight: 300;
+  }
+  .left-desc strong { color: var(--saffron); font-weight: 400; }
+
+  .social-row {
+    display: flex; gap: 1rem;
+    margin-top: 2rem; align-items: center;
+  }
+  .social-link {
+    font-size: 11px; color: rgba(255,255,255,0.3);
+    text-decoration: none; letter-spacing: 0.1em;
+    transition: color 0.2s; font-weight: 400;
+  }
+  .social-link:hover { color: var(--saffron); }
+  .social-dot {
+    width: 3px; height: 3px;
+    background: rgba(255,255,255,0.2); border-radius: 50%;
+  }
+
+  .right {
+    background: var(--cream);
+    padding: 4rem 3.5rem;
+    display: flex; flex-direction: column;
+    justify-content: center; position: relative;
+  }
+
+  .right-deco {
+    position: absolute; top: 3rem; right: 3rem;
+    width: 60px; height: 60px;
+    border: 1.5px solid var(--saffron);
+    border-radius: 50%; opacity: 0.3;
+  }
+  .right-deco::before {
+    content: ''; position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid var(--scarlet);
+    border-radius: 50%; opacity: 0.5;
+  }
+
+  .right-eyebrow {
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--scarlet);
+    font-weight: 500; margin-bottom: 1.5rem;
+  }
+
+  .right-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700; line-height: 1.2;
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  .right-heading em { font-style: italic; color: var(--scarlet); }
+
+  .right-sub {
+    font-size: 14px; color: #666;
+    line-height: 1.75; margin-bottom: 2.5rem;
+    max-width: 360px; font-weight: 300;
+  }
+
+  .form-label {
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #999;
+    margin-bottom: 0.75rem; font-weight: 500;
+  }
+  .form-row {
+    display: flex; gap: 0; max-width: 400px;
+    border: 1.5px solid var(--ink); border-radius: 3px;
+    overflow: hidden; background: var(--white);
+  }
+  .form-row input {
+    flex: 1; padding: 14px 16px;
+    border: none; outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: var(--ink); background: transparent;
+  }
+  .form-row input::placeholder { color: #bbb; }
+  .form-row button {
+    background: var(--ink); color: var(--white);
+    border: none; padding: 14px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s; white-space: nowrap;
+  }
+  .form-row button:hover { background: var(--scarlet); }
+
+  .form-note { font-size: 11px; color: #aaa; margin-top: 10px; font-weight: 300; }
+  .success-msg {
+    display: none; font-size: 13px;
+    color: var(--scarlet); margin-top: 10px; font-weight: 500;
+  }
+
+  .whats-coming {
+    margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid var(--cream-dark);
+  }
+  .wc-label {
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: #bbb;
+    margin-bottom: 1rem; font-weight: 500;
+  }
+  .wc-items { display: flex; flex-direction: column; gap: 0.6rem; }
+  .wc-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: #555; font-weight: 300;
+  }
+  .wc-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .parent-note {
+    position: absolute; bottom: 2.5rem; right: 3.5rem;
+    font-size: 11px; color: #bbb;
+    text-align: right; font-weight: 300;
+  }
+  .parent-note span { color: var(--scarlet); font-weight: 500; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .left { animation: fadeUp 0.7s ease both; }
+  .right { animation: fadeUp 0.7s ease 0.15s both; }
+
+  @media (max-width: 700px) {
+    .page { grid-template-columns: 1fr; }
+    .left { padding: 3rem 2rem; min-height: 50vh; }
+    .right { padding: 3rem 2rem; }
+    .parent-note { position: static; margin-top: 2rem; text-align: left; }
+    .right-deco { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-strip"></div>
+
+<div class="page">
+
+  <div class="left">
+    <div class="spines-bg">
+      <div class="spine" style="height:180px;background:#C8102E"></div>
+      <div class="spine" style="height:220px;background:#E8A020"></div>
+      <div class="spine" style="height:160px;background:#fff"></div>
+      <div class="spine" style="height:240px;background:#C8102E"></div>
+      <div class="spine" style="height:140px;background:#E8A020"></div>
+      <div class="spine" style="height:200px;background:#fff"></div>
+      <div class="spine" style="height:190px;background:#C8102E"></div>
+    </div>
+
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <div class="spine-sm" style="height:32px;background:#C8102E"></div>
+        <div class="spine-sm" style="height:24px;background:#E8A020"></div>
+        <div class="spine-sm" style="height:38px;background:#fff;opacity:0.6"></div>
+        <div class="spine-sm" style="height:20px;background:#E8A020"></div>
+      </div>
+      <div class="wordmark">
+        Boo<span class="k">k</span><span class="a1">a</span>r<span class="a2">aa</span>
+      </div>
+      <div class="tagline">Books &middot; Merch &middot; Community</div>
+    </div>
+
+    <div class="left-bottom">
+      <div class="coming-badge">Coming Soon</div>
+      <p class="left-desc">
+        A home for readers who take their books seriously.<br><br>
+        <strong>Curated books. Thoughtful merch.</strong> And eventually, a bookstore and publishing house — built from love, not algorithm.
+      </p>
+      <div class="social-row">
+        <a href="https://instagram.com/bookaraa" class="social-link" target="_blank">@bookaraa</a>
+        <div class="social-dot"></div>
+        <a href="https://instagram.com/thescarletindian" class="social-link" target="_blank">@thescarletindian</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="right-deco"></div>
+
+    <div class="right-eyebrow">Be the first to know</div>
+
+    <h1 class="right-heading">
+      Something warm<br>is <em>being built</em><br>for you.
+    </h1>
+
+    <p class="right-sub">
+      Bookaraa is a book merch store and reader community launching soon from India. Drop your email and you'll be the very first to know when we open our doors.
+    </p>
+
+    <div class="form-label">Notify me at launch</div>
+    <div class="form-row">
+      <input type="email" id="email-input" placeholder="your@email.com" />
+      <button onclick="handleSubmit()">Notify me</button>
+    </div>
+    <div class="form-note">No spam. Just one email when we launch.</div>
+    <div class="success-msg" id="success-msg">You're on the list. We'll see you at launch.</div>
+
+    <div class="whats-coming">
+      <div class="wc-label">What's coming</div>
+      <div class="wc-items">
+        <div class="wc-item">
+          <div class="wc-dot" style="background:#C8102E"></div>
+          Curated book merch — totes, bookmarks, prints
+        </div>
+        <div class="wc-item">
+          <div class="wc-dot" style="background:#E8A020"></div>
+          Themed reading lists and book curation
+        </div>
+        <div class="wc-item">
+          <div class="wc-dot" style="background:#111"></div>
+          A community for serious readers
+        </div>
+        <div class="wc-item">
+          <div class="wc-dot" style="background:#C8102E"></div>
+          Eventually — a bookstore and publishing house
+        </div>
+      </div>
+    </div>
+
+    <div class="parent-note">
+      A <span>Scarlet Indian</span> venture
+    </div>
+  </div>
+
+</div>
+
+<script>
+function handleSubmit() {
+  const input = document.getElementById('email-input');
+  const success = document.getElementById('success-msg');
+  const val = input.value.trim();
+  if (!val || !val.includes('@')) {
+    input.style.outline = '2px solid #C8102E';
+    setTimeout(() => input.style.outline = '', 1500);
+    return;
+  }
+  input.parentElement.style.display = 'none';
+  success.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
